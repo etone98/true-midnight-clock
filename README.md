@@ -15,11 +15,11 @@ Sunset at 16:37 (system 4:11 PM)    <- hover tooltip / click popup
 - **The date rolls over at true midnight**, so the date always matches the clock beside it. (In winter at US longitudes true midnight falls a little *before* system midnight.)
 - **Polar regions:** when the Sun doesn't rise or set, midnight falls back to the Sun's lowest point (midway between the surrounding solar noons).
 - **Hover or click** shows the next sunrise or sunset on the true clock and your system clock, e.g. `Sunset at 16:37 (system 4:11 PM)`.
-- Font and colors follow your Plasma theme. The panel text is date + time on one line in a horizontal panel, and stacked in a vertical panel.
+- Colors follow your Plasma theme. Font and size are configurable in the widget settings. The panel text is date + time on one line in a horizontal panel, and stacked in a vertical panel.
 
 ## Requirements
 
-Fedora KDE with Plasma 6. Everything needed to run it is part of a normal Plasma install. Optional tools:
+Fedora KDE with Plasma 6. Everything needed to run it is part of a normal Plasma install. May work on other Linux distros running KDE Plasma but that is untested. Optional tools:
 
 ```bash
 sudo dnf install plasma-sdk    # plasmoidviewer, for testing without installing
@@ -82,7 +82,7 @@ sudo systemctl restart geoclue
 ```
 `plasmashell` is my best guess at the ID GeoClue sees for this widget. If it still says denied, `journalctl -u geoclue -b` will show the exact ID it rejected; use that as the `[section name]`. If detection reports no service at all, check `systemctl status geoclue` and that `qt6-qtpositioning` is installed. Location accuracy and availability then depend on GeoClue itself, which on a desktop without GPS is often coarse. The ZIP method is the dependable one.
 
-**The text looks too small or too large in the panel.** The widget uses your system's default font size and only shrinks it if the panel is too tight. To change that, edit `CompactRepresentation.qml` (`PlasmaComponents.Label` near the bottom) and add a `font.pointSize` line, then `bash install.sh` and `bash install.sh restart-shell`.
+**The text looks too small or too large in the panel.** The widget uses your system's font and font size by default but can be changed in the settings.
 
 **Rename the widget / use your own ID.** The ID `local.truemidnightclock` appears in three places: the folder name, `"Id"` in `metadata.json`, and `ID=` in `install.sh`. Change all three together.
 
