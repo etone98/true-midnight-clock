@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Date and Time",
+        "Description": "A 24-hour clock where 0:00 is the exact midpoint between sunset and sunrise at your location",
+        "EnabledByDefault": true,
+        "Icon": "clock",
+        "Id": "local.truemidnightclock",
+        "Name": "True Midnight Clock",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
